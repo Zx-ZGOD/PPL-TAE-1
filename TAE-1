@@ -1,0 +1,45 @@
+import turtle, time, random
+
+wn = turtle.Screen()
+wn.setup(600,600)
+wn.tracer(0)
+
+head = turtle.Turtle("square")
+head.penup()
+head.direction = "stop"
+
+food = turtle.Turtle("circle")
+food.penup()
+food.goto(0,100)
+
+body = []
+
+def move():
+    if head.direction=="up": head.sety(head.ycor()+20)
+    if head.direction=="down": head.sety(head.ycor()-20)
+    if head.direction=="left": head.setx(head.xcor()-20)
+    if head.direction=="right": head.setx(head.xcor()+20)
+
+def go(d): head.direction=d
+
+wn.listen()
+wn.onkeypress(lambda:go("up"),"Up")
+wn.onkeypress(lambda:go("down"),"Down")
+wn.onkeypress(lambda:go("left"),"Left")
+wn.onkeypress(lambda:go("right"),"Right")
+
+while True:
+    wn.update()
+    if abs(head.xcor())>290 or abs(head.ycor())>290:
+        head.goto(0,0); body.clear()
+
+    if head.distance(food)<20:
+        food.goto(random.randint(-280,280),random.randint(-280,280))
+        s=turtle.Turtle("square"); s.penup(); body.append(s)
+
+    for i in range(len(body)-1,0,-1):
+        body[i].goto(body[i-1].pos())
+    if body: body[0].goto(head.pos())
+
+    move()
+    time.sleep(0.1)
